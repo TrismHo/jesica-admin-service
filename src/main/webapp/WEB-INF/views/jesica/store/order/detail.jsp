@@ -418,7 +418,7 @@
                                                         <span class="status-red">취소</span><br>
                                                         (취소일시 :
                                                         <javatime:format
-                                                                value="${callDetail.ordDate}"
+                                                                value="${callDetail.cancelDate}"
                                                                 pattern="yyyy-MM-dd HH:mm:ss"/>
                                                         )
                                                     </c:when>

@@ -23,7 +23,7 @@
     #placesList .item h5, #placesList .item .info {text-overflow: ellipsis;overflow: hidden;white-space: nowrap;}
     #placesList .item .info{padding:10px 0 10px 55px;}
     #placesList .info .gray {color:#8a8a8a;}
-    #placesList .info .jibun {padding-left:26px;background:url(https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/places_jibun.png) no-repeat;}
+    #placesList .info .jibun {padding-left:26px;background:url(https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/places_jibun.png) no-repeat;}
     #placesList .info .tel {color:#009900;}
     #placesList .item .marker_15 {background-position: 0 -654px;}
     #pagination {margin:10px auto;text-align: center;}

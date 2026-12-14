@@ -203,6 +203,7 @@ public class WebConfig /*extends WebMvcConfigurationSupport*/ implements WebMvcC
                 .excludePathPatterns("/login")
                 .excludePathPatterns("/location/getLocation")
                 .excludePathPatterns("/chk/login")
+                .excludePathPatterns("/session/remain")
                 .excludePathPatterns("/assets/**")
                 .excludePathPatterns("/css/**", "/fonts/**", "/plugin/**", "/scripts/**")
                 .excludePathPatterns("/api/event/fileLoad/**")

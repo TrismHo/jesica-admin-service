@@ -174,21 +174,60 @@
     </div>
 </div>
 <script>
-    const expiresAt = ${sessionScope.SESSION_EXPIRES_AT};
+    // 서버 시각 기준 남은 시간(ms)으로 계산해 PC 시계 오차 영향을 없앤다
+    const SESSION_TIMEOUT_MS = (Number('${pageContext.session.maxInactiveInterval}') || 3600) * 1000;
+    const serverExpiresAt = Number('${sessionScope.SESSION_EXPIRES_AT}') || 0;
+    const serverNow = <%= System.currentTimeMillis() %>;
+    let deadline = Date.now() + (serverExpiresAt > 0 ? serverExpiresAt - serverNow : SESSION_TIMEOUT_MS);
     let expired = false;
+    let checking = false;
     let timerId = null;
+
+    function expireSession() {
+        expired = true;
+        clearInterval(timerId);
+        alert("세션이 만료되었습니다.");
+        location.href = "/login";
+    }
+
+    // 타이머가 끝나면 바로 튕기지 않고, 다른 탭 등에서 연장됐는지 서버에 확인
+    function checkServerSession() {
+        if (checking) return;
+        checking = true;
+        $.ajax({
+            url: '/session/remain',
+            type: 'GET',
+            cache: false,
+            dataType: 'json',
+            success: function (res) {
+                if (res && res.loggedIn && res.remain > 0) {
+                    deadline = Date.now() + res.remain * 1000;
+                } else {
+                    expireSession();
+                }
+            },
+            error: function (xhr) {
+                // 네트워크 오류는 잠시 후 재시도, 인증 오류는 만료 처리
+                if (xhr.status === 401 || xhr.status === 403) {
+                    expireSession();
+                } else {
+                    deadline = Date.now() + 10 * 1000;
+                }
+            },
+            complete: function () {
+                checking = false;
+            }
+        });
+    }
 
     function updateTimer() {
         if (expired) return;
 
-        const remain = Math.floor((expiresAt - Date.now()) / 1000);
+        const remain = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
 
         if (remain <= 0) {
-            expired = true;
-            clearInterval(timerId);
-
-            alert("세션이 만료되었습니다.");
-            location.href = "/login";
+            document.getElementById("sessionTimer").innerText = "확인 중";
+            checkServerSession();
             return;
         }
 
@@ -199,8 +238,18 @@
             min + "분 " + sec + "초";
     }
 
-    timerId = setInterval(updateTimer, 1000);
-    updateTimer();
+    // jQuery 는 페이지 하단(include_common_js)에서 로드되므로 DOM 로드 후 시작
+    document.addEventListener('DOMContentLoaded', function () {
+        // 이 화면의 AJAX 요청도 서버에서 세션을 연장하므로 타이머도 같이 연장
+        $(document).ajaxComplete(function (event, xhr, settings) {
+            if (settings && settings.url && settings.url.indexOf('/session/remain') !== -1) return;
+            if (xhr && (xhr.status === 401 || xhr.status === 403)) return;
+            deadline = Date.now() + SESSION_TIMEOUT_MS;
+        });
+
+        timerId = setInterval(updateTimer, 1000);
+        updateTimer();
+    });
 
     function logOut() {
         $.ajax({

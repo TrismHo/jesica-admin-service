@@ -152,6 +152,42 @@ public class MainController {
     }
 
     /**
+     * 세션 남은 시간 조회 (화면 타이머 만료 시 확인용)
+     *
+     * LoginInterceptor 에서 제외된 경로라 SESSION_EXPIRES_AT 을 갱신하지 않는다.
+     * 다른 탭/AJAX 활동으로 갱신된 서버 기준 만료 시각을 돌려준다.
+     */
+    @ResponseBody
+    @GetMapping("/session/remain")
+    public Map<String, Object> sessionRemain(HttpServletRequest request) {
+        Map<String, Object> result = new HashMap<>();
+        HttpSession session = request.getSession(false);
+
+        if (session == null || session.getAttribute(LoginSession.KEY) == null) {
+            result.put("loggedIn", false);
+            result.put("remain", 0);
+            return result;
+        }
+
+        Object expiresAtObj = session.getAttribute("SESSION_EXPIRES_AT");
+        long remain = expiresAtObj instanceof Long
+                ? ((Long) expiresAtObj - System.currentTimeMillis()) / 1000
+                : session.getMaxInactiveInterval();
+
+        if (remain <= 0) {
+            // 마지막 활동 기준으로 이미 만료됨: 이번 조회로 연장되지 않도록 세션 종료
+            session.invalidate();
+            result.put("loggedIn", false);
+            result.put("remain", 0);
+            return result;
+        }
+
+        result.put("loggedIn", true);
+        result.put("remain", remain);
+        return result;
+    }
+
+    /**
      * 로그인페이지
      */
     @GetMapping("/login")

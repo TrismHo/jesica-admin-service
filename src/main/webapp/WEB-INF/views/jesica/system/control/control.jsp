@@ -55,7 +55,7 @@
 		.category {position:absolute;overflow:hidden;top:10px;right:10px;width:102px;height:55px;z-index:10;border:1px solid black;font-family:'Malgun Gothic','맑은 고딕',sans-serif;font-size:12px;text-align:center;background-color:#fff;}
 		.category .menu_selected {background:#FF5F4A;color:#fff;border-left:1px solid #915B2F;border-right:1px solid #915B2F;margin:0 -1px;}
 		.category li{list-style:none;float:left;width:50px;height:55px;padding-top:5px;cursor:pointer;}
-		.category .ico_comm {display:block;margin:0 auto 2px;width:22px;height:26px;background:url('https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/category.png') no-repeat;}
+		.category .ico_comm {display:block;margin:0 auto 2px;width:22px;height:26px;background:url('https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/category.png') no-repeat;}
 		.category .ico_coffee {background-position:-10px 0;}
 		.category .ico_store {background-position:-10px -36px;}
 		.category .ico_carpark {background-position:-10px -72px;}
@@ -80,9 +80,9 @@
 		#placesList .item h5, #placesList .item .info, #placesList2 .item h5, #placesList2 .item .info {text-overflow: ellipsis;overflow: hidden;white-space: nowrap;}
 		#placesList .item .info{padding:10px 0 10px 55px;}
 		#placesList .info .gray {color:#8a8a8a;}
-		#placesList .info .jibun {padding-left:26px;background:url(https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/places_jibun.png) no-repeat;}
+		#placesList .info .jibun {padding-left:26px;background:url(https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/places_jibun.png) no-repeat;}
 		#placesList .info .tel {color:#009900;     width: 100px;float: left;}
-		#placesList .item .markerbg {float:left;position:absolute;width:36px; height:37px;margin:10px 0 0 10px;background:url(https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/marker_number_blue.png) no-repeat;}
+		#placesList .item .markerbg {float:left;position:absolute;width:36px; height:37px;margin:10px 0 0 10px;background:url(https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/marker_number_blue.png) no-repeat;}
 		#placesList .item .marker_1 {background-position: 0 -10px;}
 		#placesList .item .marker_2 {background-position: 0 -56px;}
 		#placesList .item .marker_3 {background-position: 0 -102px}
@@ -106,14 +106,14 @@
 		.wrap .info_ {width: 286px;height: 120px;border-radius: 5px;border-bottom: 2px solid #ccc;border-right: 1px solid #ccc;overflow: hidden;background: #fff;}
 		.wrap .info_:nth-child(1) {border: 0;box-shadow: 0px 1px 2px #888;}
 		.info_ .title {padding: 5px 0 0 10px;height: 30px;background: #eee;border-bottom: 1px solid #ddd;font-size: 18px;font-weight: bold;}
-		.info_ .close {position: absolute;top: 10px;right: 10px;color: #888;width: 17px;height: 17px;background: url('https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/overlay_close.png');}
+		.info_ .close {position: absolute;top: 10px;right: 10px;color: #888;width: 17px;height: 17px;background: url('https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/overlay_close.png');}
 		.info_ .close:hover {cursor: pointer;}
 		.info_ .body {position: relative;overflow: hidden;}
 		.info_ .desc {position: relative;margin: 13px 0 0 90px;height: 75px;}
 		.desc .ellipsis {overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}
 		.desc .jibun {font-size: 11px;color: #888;margin-top: -2px;}
 		.info_ .img {position: absolute;top: 6px;left: 5px;width: 73px;height: 71px;border: 1px solid #ddd;color: #888;overflow: hidden;}
-		.info_:after {content: '';position: absolute;margin-left: -12px;left: 50%;bottom: 0;width: 22px;height: 12px;background: url('https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/vertex_white.png')}
+		.info_:after {content: '';position: absolute;margin-left: -12px;left: 50%;bottom: 0;width: 22px;height: 12px;background: url('https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/vertex_white.png')}
 		.info_ .link {color: #5085BB;}
 
 		.side_menu {
@@ -155,7 +155,7 @@
 		.placeinfo_wrap {position:absolute;bottom:28px;left:-86px;width:172px;}
 		.placeinfo {position:relative;width:100%;border-radius:6px;border: 1px solid #ccc;border-bottom:2px solid #ddd;padding-bottom: 10px;background: #fff;}
 		.placeinfo:nth-of-type(n) {border:0; box-shadow:0px 1px 2px #888;}
-		.placeinfo_wrap .after {content:'';position:relative;margin-left:-12px;left:50%;width:22px;height:12px;background:url('https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/vertex_white.png')}
+		.placeinfo_wrap .after {content:'';position:relative;margin-left:-12px;left:50%;width:22px;height:12px;background:url('https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/vertex_white.png')}
 		.placeinfo a, .placeinfo a:hover, .placeinfo a:active{color:#fff;text-decoration: none;}
 		.placeinfo a, .placeinfo span {display: block;text-overflow: ellipsis;overflow: hidden;white-space: nowrap;}
 		.placeinfo span {margin:5px 5px 0 5px;cursor: default;font-size:13px;}
@@ -202,7 +202,7 @@
 			width: 17px;
 			height: 17px;
 			margin: 13px 0px 6px;
-			background: url(https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/search_icon.png) 0 1px no-repeat;
+			background: url(https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/search_icon.png) 0 1px no-repeat;
 		}
 		#boxSearch .btn_dummy_search {
 			position: absolute;
@@ -1222,7 +1222,7 @@
 
 	// 마커를 생성하고 지도 위에 마커를 표시하는 함수입니다
 	function addMarker2(position, idx, title) {
-		var imageSrc = 'https://t1.daumcdn.net/localimg/localimages/07/mapapidoc/marker_number_blue.png', // 마커 이미지 url, 스프라이트 이미지를 씁니다
+		var imageSrc = 'https://t1.kakaocdn.net/localimg/localimages/07/mapapidoc/marker_number_blue.png', // 마커 이미지 url, 스프라이트 이미지를 씁니다
 				imageSize = new kakao.maps.Size(36, 37),  // 마커 이미지의 크기
 				imgOptions =  {
 					spriteSize : new kakao.maps.Size(36, 691), // 스프라이트 이미지의 크기

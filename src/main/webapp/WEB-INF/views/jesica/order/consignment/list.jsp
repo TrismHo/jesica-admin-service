@@ -510,7 +510,7 @@
                                               <span class="text-info d-block"><spring:message code="list.word.card"
                                                                                               text="카드"/></span>
                                           </c:when>
-                                          <c:when test="${item.payMethod.ordinal() == 3}">
+                                          <c:when test="${item.payMethod.ordinal() == 3}">태
                                               <span class="text-red d-block"><spring:message code="list.word.prepayment"
                                                                                              text="선결제"/></span>
                                           </c:when>

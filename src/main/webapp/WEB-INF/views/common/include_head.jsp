@@ -42,7 +42,7 @@
 <%--<c:set var="appkey" value="94f23e0f25ea704e6e4a26359fb10b86&libraries=services"/>
 <script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=94f23e0f25ea704e6e4a26359fb10b86&libraries=services"></script>--%>
 
-<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <c:set var="servletPath" value="${requestScope['javax.servlet.forward.servlet_path']}"/>
 
 <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
